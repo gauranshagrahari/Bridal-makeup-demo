@@ -1,0 +1,707 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>ROSE GOLD BRIDAL | Haute Couture Makeup Artistry</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Montserrat:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.1.2/css/all.min.css">
+    <!-- Flatpickr -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: #FEFAF7;
+            color: #2A241F;
+            overflow-x: hidden;
+        }
+        h1, h2, h3, .serif {
+            font-family: 'Cormorant Garamond', serif;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+        .container {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 0 40px;
+        }
+        section {
+            padding: 100px 0;
+        }
+        .btn-primary {
+            background: #C67C4E;
+            color: white;
+            border: none;
+            padding: 16px 42px;
+            font-size: 13px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            display: inline-block;
+            text-decoration: none;
+            font-family: 'Montserrat', sans-serif;
+            box-shadow: 0 5px 15px rgba(198,124,78,0.3);
+        }
+        .btn-primary:hover {
+            background: #A55D36;
+            transform: translateY(-3px);
+            box-shadow: 0 12px 25px rgba(198,124,78,0.4);
+        }
+        .btn-outline {
+            background: transparent;
+            border: 1.5px solid #C67C4E;
+            color: #C67C4E;
+            padding: 14px 38px;
+            font-weight: 600;
+            transition: 0.3s;
+            text-decoration: none;
+            display: inline-block;
+        }
+        .btn-outline:hover {
+            background: #C67C4E;
+            color: white;
+        }
+        .section-title {
+            font-size: 52px;
+            font-weight: 600;
+            margin-bottom: 16px;
+            color: #2A241F;
+            letter-spacing: -0.3px;
+        }
+        .section-subtitle {
+            font-size: 18px;
+            color: #8B735A;
+            margin-bottom: 50px;
+            font-weight: 400;
+            font-family: 'Montserrat', sans-serif;
+        }
+        
+        /* Hero with guaranteed background */
+        .hero {
+            height: 100vh;
+            min-height: 700px;
+            background-size: cover;
+            background-position: center 30%;
+            background-repeat: no-repeat;
+            display: flex;
+            align-items: center;
+            position: relative;
+        }
+        /* Primary HD image + fallback via multiple backgrounds */
+        .hero {
+            background-image: 
+                linear-gradient(rgba(0,0,0,0.45), rgba(0,0,0,0.5)),
+                url('https://images.pexels.com/photos/2379005/pexels-photo-2379005.jpeg?auto=compress&cs=tinysrgb&w=1600'),
+                url('https://images.unsplash.com/photo-1598935898923-7e2b8e5c7b3c?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80');
+            background-size: cover;
+            background-position: center;
+        }
+        .hero-content {
+            max-width: 700px;
+            padding: 0 40px;
+        }
+        .hero-content h1 {
+            font-size: 72px;
+            font-weight: 700;
+            color: white;
+            line-height: 1.2;
+            margin-bottom: 20px;
+            text-shadow: 0 2px 20px rgba(0,0,0,0.3);
+        }
+        .hero-content p {
+            font-size: 20px;
+            color: rgba(255,255,255,0.95);
+            margin-bottom: 35px;
+            font-weight: 400;
+        }
+        
+        /* Stats */
+        .stats-bar {
+            background: white;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.05);
+            padding: 45px 0;
+            margin-top: -70px;
+            position: relative;
+            z-index: 10;
+            border-radius: 12px;
+            width: 90%;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        .stats-grid {
+            display: flex;
+            justify-content: space-around;
+            text-align: center;
+            flex-wrap: wrap;
+            gap: 30px;
+        }
+        .stat-item h3 {
+            font-size: 42px;
+            font-weight: 700;
+            color: #C67C4E;
+            font-family: 'Montserrat', sans-serif;
+        }
+        
+        /* About */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+        .about-text p {
+            font-size: 17px;
+            line-height: 1.8;
+            color: #5C4B3A;
+            margin-bottom: 20px;
+        }
+        .about-image img {
+            width: 100%;
+            height: 520px;
+            object-fit: cover;
+            border-radius: 16px;
+            box-shadow: 0 25px 40px -12px rgba(0,0,0,0.2);
+        }
+        
+        /* Looks Grid */
+        .looks-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(330px, 1fr));
+            gap: 35px;
+            margin-top: 20px;
+        }
+        .look-card {
+            position: relative;
+            overflow: hidden;
+            border-radius: 20px;
+            cursor: pointer;
+        }
+        .look-card img {
+            width: 100%;
+            height: 480px;
+            object-fit: cover;
+            transition: transform 0.6s;
+        }
+        .look-card:hover img {
+            transform: scale(1.05);
+        }
+        .look-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.75), transparent);
+            padding: 35px 25px;
+            color: white;
+        }
+        
+        /* Portfolio Masonry */
+        .portfolio-masonry {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+            gap: 28px;
+        }
+        .port-item {
+            overflow: hidden;
+            border-radius: 16px;
+            cursor: pointer;
+        }
+        .port-item img {
+            width: 100%;
+            height: 400px;
+            object-fit: cover;
+            transition: 0.5s;
+        }
+        .port-item:hover img {
+            transform: scale(1.04);
+        }
+        
+        /* Before/After Split */
+        .split-container {
+            background: #F5EDE5;
+            border-radius: 28px;
+            overflow: hidden;
+            display: flex;
+            flex-wrap: wrap;
+        }
+        .split-half {
+            flex: 1;
+            min-width: 280px;
+            position: relative;
+        }
+        .split-half img {
+            width: 100%;
+            height: 520px;
+            object-fit: cover;
+        }
+        .split-label {
+            position: absolute;
+            top: 25px;
+            left: 25px;
+            background: rgba(0,0,0,0.65);
+            padding: 8px 22px;
+            color: white;
+            font-weight: 600;
+            letter-spacing: 1px;
+            border-radius: 40px;
+        }
+        
+        /* Pricing */
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 35px;
+        }
+        .pricing-card {
+            background: white;
+            border: 1px solid #E8DDD2;
+            padding: 45px 30px;
+            transition: 0.3s;
+            border-radius: 24px;
+            text-align: center;
+        }
+        .pricing-card.featured {
+            border: 2px solid #C67C4E;
+            background: #FFFBF8;
+            transform: scale(1.02);
+        }
+        .price {
+            font-size: 52px;
+            font-weight: 700;
+            color: #C67C4E;
+            margin: 20px 0;
+            font-family: 'Montserrat', sans-serif;
+        }
+        
+        /* Testimonial Grid */
+        .testimonial-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 35px;
+        }
+        .testimonial-card {
+            background: white;
+            padding: 35px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            border-left: 4px solid #C67C4E;
+        }
+        
+        /* Instagram Grid */
+        .instagram-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+        .insta-item {
+            position: relative;
+            border-radius: 16px;
+            overflow: hidden;
+            cursor: pointer;
+        }
+        .insta-item img {
+            width: 100%;
+            height: 280px;
+            object-fit: cover;
+        }
+        
+        /* Booking */
+        .booking-wrapper {
+            background: linear-gradient(135deg, #2A241F 0%, #1C1713 100%);
+            border-radius: 28px;
+            padding: 55px;
+            color: white;
+        }
+        .booking-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+        }
+        .time-slots {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin: 25px 0;
+        }
+        .slot-time {
+            background: rgba(255,255,255,0.12);
+            padding: 12px 28px;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .slot-time.selected, .slot-time:hover {
+            background: #C67C4E;
+        }
+        input, textarea {
+            background: white;
+            border: none;
+            padding: 14px 18px;
+            width: 100%;
+            margin: 12px 0;
+            border-radius: 12px;
+            font-family: 'Montserrat', sans-serif;
+        }
+        
+        /* FAQ */
+        .faq-item {
+            border-bottom: 1px solid #E8DDD2;
+            padding: 22px 0;
+        }
+        .faq-question {
+            font-size: 19px;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            font-family: 'Cormorant Garamond', serif;
+        }
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: 0.4s;
+            color: #8B735A;
+        }
+        .faq-item.active .faq-answer {
+            max-height: 130px;
+            padding-top: 12px;
+        }
+        
+        .whatsapp-float {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: #25D366;
+            width: 62px;
+            height: 62px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 34px;
+            color: white;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.25);
+            z-index: 99;
+            text-decoration: none;
+            transition: 0.2s;
+        }
+        
+        .lightbox {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.95);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+        .lightbox.active { display: flex; }
+        .lightbox-img { max-width: 90%; max-height: 90%; border-radius: 12px; }
+        
+        @media (max-width: 768px) {
+            .hero-content h1 { font-size: 42px; }
+            .about-grid, .booking-grid { grid-template-columns: 1fr; }
+            .instagram-grid { grid-template-columns: repeat(2,1fr); }
+            section { padding: 60px 0; }
+            .container { padding: 0 20px; }
+            .section-title { font-size: 38px; }
+        }
+        
+        .award-badge {
+            background: white;
+            padding: 28px;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+        }
+        footer {
+            background: #1C1713;
+            text-align: center;
+            padding: 40px;
+            color: #B8A28C;
+        }
+    </style>
+</head>
+<body>
+
+<a href="https://wa.me/917897464377?text=Hello%20I'd%20love%20to%20book%20my%20bridal%20makeup%20with%20you" class="whatsapp-float" target="_blank"><i class="fab fa-whatsapp"></i></a>
+
+<!-- Hero with guaranteed visible background (multiple fallback layers) -->
+<section class="hero" id="home">
+    <div class="hero-content">
+        <h1>Where Beauty Meets Perfection</h1>
+        <p>Luxury bridal artistry — timeless elegance, flawless radiance.</p>
+        <a href="#booking" class="btn-primary">Book Your Wedding Date →</a>
+    </div>
+</section>
+
+<!-- Stats -->
+<div class="stats-bar">
+    <div class="container">
+        <div class="stats-grid">
+            <div class="stat-item"><h3>650+</h3><p>Brides Transformed</p></div>
+            <div class="stat-item"><h3>14+</h3><p>Years of Excellence</p></div>
+            <div class="stat-item"><h3>22+</h3><p>Industry Awards</p></div>
+            <div class="stat-item"><h3>100%</h3><p>5-Star Reviews</p></div>
+        </div>
+    </div>
+</div>
+
+<!-- About Storytelling -->
+<section>
+    <div class="container">
+        <div class="about-grid">
+            <div class="about-text">
+                <h2 class="section-title">The Artist's Soul</h2>
+                <p>Meet <strong>Madeline Rosalind</strong> — a visionary bridal makeup artist trained in the ateliers of Paris and Milan. With over a decade of crafting bespoke beauty for discerning brides, Madeline's philosophy transcends makeup: she creates heirloom moments.</p>
+                <p>"Every bride carries a unique light. My purpose is to amplify it with grace, precision, and artistry that photographs as timelessly as your love story." — Madeline</p>
+                <p>Her work has graced the covers of Vogue Brides, Harper's Bazaar, and she's trusted by elite clientele worldwide.</p>
+                <a href="#portfolio" class="btn-outline" style="margin-top: 25px; display: inline-block;">View Portfolio →</a>
+            </div>
+            <div class="about-image">
+                <img src="https://images.pexels.com/photos/3812743/pexels-photo-3812743.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Artist Portrait" onerror="this.src='https://images.unsplash.com/photo-1580489944761-15a19d654956?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80'">
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Signature Looks -->
+<section style="background: #FDF7F2;">
+    <div class="container">
+        <h2 class="section-title">Signature Looks</h2>
+        <p class="section-subtitle">Curated aesthetics for the modern bride</p>
+        <div class="looks-grid">
+            <div class="look-card"><img src="https://images.pexels.com/photos/3779708/pexels-photo-3779708.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Romantic Look" onerror="this.src='https://images.unsplash.com/photo-1519677100203-a0e668c92439?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80'"><div class="look-overlay"><h3>Éclat Blush</h3><p>Soft petal tones · Radiant skin · Angelic glow</p></div></div>
+            <div class="look-card"><img src="https://images.pexels.com/photos/3251605/pexels-photo-3251605.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Golden Look" onerror="this.src='https://images.unsplash.com/photo-1583391733956-6c2f74c6b8d5?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80'"><div class="look-overlay"><h3>Gilded Muse</h3><p>Warm bronze · Champagne shimmer · Goddess essence</p></div></div>
+            <div class="look-card"><img src="https://images.pexels.com/photos/3512847/pexels-photo-3512847.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Classic Look" onerror="this.src='https://images.unsplash.com/photo-1596495577886-d920f1fb7238?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80'"><div class="look-overlay"><h3>Timeless Couture</h3><p>Defined elegance · Velvet lip · Iconic sophistication</p></div></div>
+        </div>
+    </div>
+</section>
+
+<!-- Portfolio Gallery with Lightbox -->
+<section id="portfolio">
+    <div class="container">
+        <h2 class="section-title">Artistry Gallery</h2>
+        <p class="section-subtitle">Real brides, unforgettable moments</p>
+        <div class="portfolio-masonry" id="galleryGrid">
+            <div class="port-item"><img src="https://images.pexels.com/photos/2735944/pexels-photo-2735944.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Bride 1" onerror="this.src='https://images.unsplash.com/photo-1511285560929-4b456fea673f?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80'"></div>
+            <div class="port-item"><img src="https://images.pexels.com/photos/3256820/pexels-photo-3256820.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Bride 2" onerror="this.src='https://images.unsplash.com/photo-1532712938316-b1e78a4b72e2?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80'"></div>
+            <div class="port-item"><img src="https://images.pexels.com/photos/2785813/pexels-photo-2785813.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Bride 3" onerror="this.src='https://images.unsplash.com/photo-1583939003579-730e3918a45a?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80'"></div>
+            <div class="port-item"><img src="https://images.pexels.com/photos/3094211/pexels-photo-3094211.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Bride 4" onerror="this.src='https://images.unsplash.com/photo-1607522370275-f14206abe5d3?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80'"></div>
+            <div class="port-item"><img src="https://images.pexels.com/photos/3670254/pexels-photo-3670254.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Bride 5" onerror="this.src='https://images.unsplash.com/photo-1520854221256-17451cc331bf?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80'"></div>
+            <div class="port-item"><img src="https://images.pexels.com/photos/2359900/pexels-photo-2359900.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Bride 6" onerror="this.src='https://images.unsplash.com/photo-1583409346110-54bf70c1ea22?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80'"></div>
+        </div>
+    </div>
+</section>
+
+<!-- Before/After Slider (Split) -->
+<section style="background: #FDF7F2;">
+    <div class="container">
+        <h2 class="section-title">The Transformation</h2>
+        <p class="section-subtitle">Witness the magic of bridal artistry</p>
+        <div class="split-container">
+            <div class="split-half"><div class="split-label">BEFORE</div><img src="https://images.pexels.com/photos/3823489/pexels-photo-3823489.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Before" onerror="this.src='https://images.unsplash.com/photo-1544005313-94ddf0286df2?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80'"></div>
+            <div class="split-half"><div class="split-label" style="background:#C67C4E;">AFTER</div><img src="https://images.pexels.com/photos/3670821/pexels-photo-3670821.jpeg?auto=compress&cs=tinysrgb&w=800" alt="After" onerror="this.src='https://images.unsplash.com/photo-1592246831274-3c9c1bbf5ca9?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80'"></div>
+        </div>
+    </div>
+</section>
+
+<!-- Bridal Packages -->
+<section>
+    <div class="container">
+        <h2 class="section-title">Bridal Collections</h2>
+        <p class="section-subtitle">Exclusive experiences for your special day</p>
+        <div class="pricing-grid">
+            <div class="pricing-card"><h3>Signature</h3><div class="price">$1,450</div><p>Bridal trial · Day-of application · Luxury touch-up kit · Individual lashes</p><button class="btn-outline" style="margin-top: 20px;">Inquire</button></div>
+            <div class="pricing-card featured"><h3>Prestige ✦</h3><div class="price">$2,850</div><p>Signature + 2 bridesmaids · Pre-wedding glow facial · Second look transition</p><button class="btn-primary">Most Requested</button></div>
+            <div class="pricing-card"><h3>Royal Atelier</h3><div class="price">$5,350</div><p>Full bridal party (up to 6) · Destination ready · 24/7 concierge · Emergency bridal kit</p><button class="btn-outline">Inquire</button></div>
+        </div>
+    </div>
+</section>
+
+<!-- Testimonials -->
+<section style="background: #FDF7F2;">
+    <div class="container">
+        <h2 class="section-title">Love Letters</h2>
+        <p class="section-subtitle">What our brides are saying</p>
+        <div class="testimonial-grid">
+            <div class="testimonial-card"><i class="fas fa-star" style="color:#C67C4E;"></i><i class="fas fa-star" style="color:#C67C4E;"></i><i class="fas fa-star" style="color:#C67C4E;"></i><i class="fas fa-star" style="color:#C67C4E;"></i><i class="fas fa-star" style="color:#C67C4E;"></i><p style="margin: 15px 0; font-size: 16px;">"Madeline is pure magic. My makeup was flawless for 14 hours, and I felt like royalty. The compliments haven't stopped!"</p><h4>— Sophia Chen</h4></div>
+            <div class="testimonial-card"><i class="fas fa-star" style="color:#C67C4E;"></i><i class="fas fa-star" style="color:#C67C4E;"></i><i class="fas fa-star" style="color:#C67C4E;"></i><i class="fas fa-star" style="color:#C67C4E;"></i><i class="fas fa-star" style="color:#C67C4E;"></i><p>"The before/after was breathtaking. She listened to every detail and delivered beyond my dreams. Book her before she's fully booked!"</p><h4>— Olivia Rodriguez</h4></div>
+            <div class="testimonial-card"><i class="fas fa-star" style="color:#C67C4E;"></i><i class="fas fa-star" style="color:#C67C4E;"></i><i class="fas fa-star" style="color:#C67C4E;"></i><i class="fas fa-star" style="color:#C67C4E;"></i><i class="fas fa-star" style="color:#C67C4E;"></i><p>"Elegance, professionalism, and true artistry. My bridal party looked absolutely stunning. Worth every penny."</p><h4>— Priya Kapoor</h4></div>
+        </div>
+    </div>
+</section>
+
+<!-- Instagram Reels + Video -->
+<section>
+    <div class="container">
+        <h2 class="section-title">@ROSEGOLD_BRIDAL</h2>
+        <p class="section-subtitle">Follow for daily bridal inspiration & tutorials</p>
+        <div class="instagram-grid">
+            <div class="insta-item"><img src="https://images.pexels.com/photos/3224460/pexels-photo-3224460.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Reel 1" onerror="this.src='https://images.unsplash.com/photo-1522673607200-0fa2950f36d4?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80'"><i class="fab fa-instagram" style="position: absolute; top: 12px; right: 12px; color: white; font-size: 26px;"></i></div>
+            <div class="insta-item"><img src="https://images.pexels.com/photos/2442498/pexels-photo-2442498.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Reel 2" onerror="this.src='https://images.unsplash.com/photo-1519741497674-611481863552?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80'"><i class="fab fa-instagram" style="position: absolute; top: 12px; right: 12px; color: white;"></i></div>
+            <div class="insta-item"><img src="https://images.pexels.com/photos/2834917/pexels-photo-2834917.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Reel 3" onerror="this.src='https://images.unsplash.com/photo-1583939173413-19c89bb13cf3?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80'"></div>
+            <div class="insta-item"><img src="https://images.pexels.com/photos/2613260/pexels-photo-2613260.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Video" onerror="this.src='https://images.unsplash.com/photo-1594938298603-c8148c4dae35?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80'"></div>
+        </div>
+        <div style="text-align: center; margin-top: 45px;"><a href="#" class="btn-outline"><i class="fas fa-play-circle"></i> Watch Bridal Film</a></div>
+    </div>
+</section>
+
+<!-- Awards -->
+<section style="background: #FDF7F2;">
+    <div class="container">
+        <h2 class="section-title">Accolades</h2>
+        <div class="pricing-grid" style="grid-template-columns: repeat(3,1fr);">
+            <div class="award-badge"><i class="fas fa-trophy fa-2x" style="color:#C67C4E;"></i><h3>Best Bridal Artist 2024</h3><p>Luxury Wedding Awards</p></div>
+            <div class="award-badge"><i class="fas fa-certificate fa-2x" style="color:#C67C4E;"></i><h3>Master Artiste Certification</h3><p>Paris Academy of Makeup</p></div>
+            <div class="award-badge"><i class="fas fa-gem fa-2x" style="color:#C67C4E;"></i><h3>Top 5 Global Bridal Pros</h3><p>Vogue Bridal Index</p></div>
+        </div>
+    </div>
+</section>
+
+<!-- Booking Calendar UI -->
+<section id="booking">
+    <div class="container">
+        <div class="booking-wrapper">
+            <div class="booking-grid">
+                <div>
+                    <h2 style="font-size: 42px; color: white;">Secure Your Date</h2>
+                    <p style="color: #D9CABA; margin: 20px 0;">Limited availability — only 10 weddings per month</p>
+                    <input type="text" id="datepicker" placeholder="Select your wedding date">
+                    <div class="time-slots">
+                        <div class="slot-time" data-time="9:30 AM">9:30 AM</div>
+                        <div class="slot-time" data-time="12:00 PM">12:00 PM</div>
+                        <div class="slot-time" data-time="2:30 PM">2:30 PM</div>
+                        <div class="slot-time" data-time="5:00 PM">5:00 PM</div>
+                    </div>
+                    <button id="bookNowBtn" class="btn-primary" style="width:100%; margin-top: 10px;">Request Consultation</button>
+                </div>
+                <div>
+                    <h3 style="color: white;">What's Included?</h3>
+                    <ul style="color:#D9CABA; margin-top: 25px; list-style: none;">
+                        <li><i class="fas fa-check-circle" style="color:#C67C4E;"></i> Complimentary 45-min discovery call</li>
+                        <li><i class="fas fa-check-circle" style="color:#C67C4E;"></i> Personalized skin prep regimen</li>
+                        <li><i class="fas fa-check-circle" style="color:#C67C4E;"></i> Custom bridal moodboard</li>
+                        <li><i class="fas fa-check-circle" style="color:#C67C4E;"></i> Flexible payment plans</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- FAQ -->
+<section>
+    <div class="container">
+        <h2 class="section-title">Curious Minds</h2>
+        <div class="faq-list">
+            <div class="faq-item"><div class="faq-question">🌸 Do you travel for destination weddings? <i class="fas fa-plus"></i></div><div class="faq-answer">Absolutely. I offer bespoke destination packages worldwide — from Santorini to the French Riviera.</div></div>
+            <div class="faq-item"><div class="faq-question">🌸 How far in advance should I book? <i class="fas fa-plus"></i></div><div class="faq-answer">For peak wedding season (April–November), 9–12 months ahead is recommended. Off-peak: 4–6 months.</div></div>
+            <div class="faq-item"><div class="faq-question">🌸 Is the bridal trial included? <i class="fas fa-plus"></i></div><div class="faq-answer">Trials are included in Prestige & Royal collections. Signature brides can add a trial for $275.</div></div>
+            <div class="faq-item"><div class="faq-question">🌸 What luxury brands do you use? <i class="fas fa-plus"></i></div><div class="faq-answer">Chanel, Dior Privé, Tom Ford, La Mer, Armani, and bespoke hypoallergenic formulas.</div></div>
+            <div class="faq-item"><div class="faq-question">🌸 Do you offer airbrush makeup? <i class="fas fa-plus"></i></div><div class="faq-answer">Yes, airbrush is available for a flawless, long-wearing finish that photographs beautifully.</div></div>
+        </div>
+    </div>
+</section>
+
+<!-- Contact + Map -->
+<section style="background: #FDF7F2;">
+    <div class="container">
+        <div class="about-grid">
+            <div>
+                <h2 class="section-title">Atelier & Concierge</h2>
+                <p><i class="fas fa-map-marker-alt" style="color:#C67C4E;"></i> 450 Fifth Avenue, New York, NY 10018</p>
+                <p><i class="fas fa-phone-alt"></i> +91 78974 64377</p>
+                <p><i class="fas fa-envelope"></i> bridal@rosegoldartistry.com</p>
+                <form id="contactForm" style="margin-top: 35px;"><input type="text" placeholder="Your name" required><input type="email" placeholder="Email address" required><textarea rows="3" placeholder="Tell me about your wedding vision..."></textarea><button class="btn-primary" style="width:100%;">Send Inquiry</button></form>
+            </div>
+            <div><iframe width="100%" height="380" style="border:0; border-radius: 20px;" loading="lazy" src="https://www.openstreetmap.org/export/embed.html?bbox=-74.0200%2C40.7100%2C-73.9600%2C40.7700&layer=mapnik&marker=40.7489%2C-73.9680"></iframe></div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA Banner -->
+<section style="background: #2A241F; text-align: center; padding: 80px 20px;">
+    <div class="container">
+        <h2 style="font-size: 48px; color: white;">Your Love Story Deserves Artistry</h2>
+        <p style="margin: 20px 0; font-size: 18px; color: #D9CABA;">Limited spots remaining for 2025-2026 season.</p>
+        <a href="#booking" class="btn-primary" style="background: #C67C4E;">Book Your Wedding Date →</a>
+    </div>
+</section>
+
+<footer>© 2025 Rose Gold Bridal Artistry — Where Beauty Meets Perfection. Timeless elegance for the discerning bride.</footer>
+
+<div id="lightbox" class="lightbox"><span class="close-lightbox" style="position: absolute; top: 25px; right: 35px; font-size: 45px; color: white; cursor: pointer;">&times;</span><img id="lightboxImg" class="lightbox-img"></div>
+
+<script>
+    // Lightbox
+    const allImages = document.querySelectorAll('.port-item img, .insta-item img, .look-card img');
+    const lb = document.getElementById('lightbox');
+    const lbImg = document.getElementById('lightboxImg');
+    allImages.forEach(img => {
+        img.addEventListener('click', () => {
+            lb.classList.add('active');
+            lbImg.src = img.src;
+        });
+    });
+    document.querySelector('.close-lightbox').addEventListener('click', () => lb.classList.remove('active'));
+    lb.addEventListener('click', (e) => { if(e.target === lb) lb.classList.remove('active'); });
+
+    // Flatpickr
+    flatpickr("#datepicker", { minDate: "today", dateFormat: "Y-m-d", disableMobile: true });
+
+    // Time slots
+    const slots = document.querySelectorAll('.slot-time');
+    let selected = null;
+    slots.forEach(slot => {
+        slot.addEventListener('click', () => {
+            slots.forEach(s => s.classList.remove('selected'));
+            slot.classList.add('selected');
+            selected = slot.getAttribute('data-time');
+        });
+    });
+    document.getElementById('bookNowBtn').addEventListener('click', () => {
+        const date = document.getElementById('datepicker').value;
+        if(!date || !selected) alert('Please select both your wedding date and a preferred time slot.');
+        else alert(`✨ Booking request submitted! ${date} at ${selected}. Our bridal concierge will contact you within 24 hours via WhatsApp (+91 7897464377).`);
+    });
+
+    // FAQ Toggle
+    document.querySelectorAll('.faq-question').forEach(q => {
+        q.addEventListener('click', () => {
+            const parent = q.closest('.faq-item');
+            parent.classList.toggle('active');
+            const icon = q.querySelector('i');
+            if(parent.classList.contains('active')) icon.classList.replace('fa-plus', 'fa-minus');
+            else icon.classList.replace('fa-minus', 'fa-plus');
+        });
+    });
+
+    // Contact
+    document.querySelector('#contactForm button').addEventListener('click', (e) => {
+        e.preventDefault();
+        alert('Thank you for reaching out! We’ll respond within 12 hours.');
+    });
+
+    // Smooth scroll
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function(e) {
+            const target = document.querySelector(this.getAttribute('href'));
+            if(target) { e.preventDefault(); target.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+        });
+    });
+</script>
+</body>
+</html>
